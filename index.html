@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AccessAssist — Zoho Cliq Widget</title>
+
+  <!-- Zoho Cliq Widget SDK -->
+  <script src="https://static.zohocdn.com/cliq/sdk/js/cliqsdk-2.0.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Widget Icon -->
+  <link rel="icon" href="icon.png" />
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <img class="logo" src="icon.png" alt="AccessAssist" />
+      <div class="brand">
+        <h1>AccessAssist</h1>
+        <p>Gesture • Voice • Translate • SOS — inside Zoho Cliq</p>
+      </div>
+    </header>
+
+    <!-- Main workspace -->
+    <main class="workspace">
+
+      <!-- LEFT PANEL -->
+      <section class="left">
+
+        <!-- Input + Buttons -->
+        <div class="section">
+          <div class="input-header">
+            <div>
+              <div class="input-title">Message Builder</div>
+              <div class="input-sub">Speak, gesture or type — then send</div>
+            </div>
+            <div class="pill">
+              Status: <span id="netStatus">Online</span>
+            </div>
+          </div>
+
+          <textarea id="inputBox" placeholder="Type or use Speak / Gesture"></textarea>
+
+          <div class="controls">
+            <button id="speakBtn" class="btn">🎤 Speak</button>
+            <button id="gestureBtn" class="btn">🖐️ Gesture</button>
+            <button id="translateBtn" class="btn">🌐 Translate</button>
+            <button id="sendBtn" class="btn btn-primary large-btn">Send</button>
+            <button id="sosBtn" class="btn btn-sos">SOS</button>
+            <button id="copyBtn" class="btn">Copy</button>
+            <button id="playTTS" class="btn">🔊 Play</button>
+          </div>
+        </div>
+
+        <!-- Gesture Preview -->
+        <div class="section">
+          <div class="section-title">Gesture Preview</div>
+          <div class="gesture-preview" id="gesturePreview">
+            Camera preview (MediaPipe)
+          </div>
+        </div>
+
+        <!-- Offline Queue -->
+        <div class="section">
+          <div class="section-title">Offline Outbox</div>
+          <div class="meta">Messages will be queued when offline.</div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT PANEL -->
+      <aside class="right">
+
+        <div class="preview-top">
+          <div>
+            <div class="preview-title">Employee Experience</div>
+            <h2 class="card-title">Preview</h2>
+          </div>
+
+          <div class="lang-box">
+            <div class="sent-label">Language</div>
+            <div class="pill">EN</div>
+          </div>
+        </div>
+
+        <!-- Output Preview -->
+        <div class="preview-card">
+          <div class="output-text" id="outputText">No message yet.</div>
+        </div>
+
+        <!-- Translation Section -->
+        <div class="translation-block">
+          <div class="translation-title">Translation</div>
+          <div class="translation" id="translation">—</div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="preview-actions">
+          <button id="clearBtn" class="btn">Clear</button>
+          <button id="downloadBtn" class="btn">Download</button>
+        </div>
+
+        <div class="preview-hint">
+          Tip: Use Speak for hands-free input. 
+        </div>
+
+      </aside>
+    </main>
+  </div>
+
+  <!-- Main JS -->
+  <script src="script.js"></script>
+</body>
+</html>
